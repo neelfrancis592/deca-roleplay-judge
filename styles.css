@@ -1,0 +1,60 @@
+body {
+    background-color: #ffffff;
+    color: #111827;
+}
+
+.stat-box {
+    background-color: #f3f6fa;
+}
+
+video {
+    max-height: 360px;
+    object-fit: cover;
+}
+
+/* DECA-inspired hero & cluster strip */
+.deca-hero {
+    background: radial-gradient(circle at 20% 25%, #0082f3 0%, #0056b3 65%, #003d82 100%);
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+}
+
+.deca-hero-title {
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    line-height: 1.08;
+}
+
+.deca-cluster-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+}
+
+.deca-cluster-btn {
+    border: 0;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 0.9rem 0.6rem;
+    text-align: center;
+    cursor: pointer;
+    transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.deca-cluster-btn:hover {
+    filter: brightness(0.94);
+}
+
+.deca-cluster-btn.active {
+    outline: 3px solid #111827;
+    outline-offset: -3px;
+}
+
+.cluster-gold { background-color: #f4b400; color: #111827; }
+.cluster-gray { background-color: #7a8288; }
+.cluster-green { background-color: #0f9d58; }
+.cluster-blue { background-color: #0077c8; }
+.cluster-red { background-color: #d93025; }
+.cluster-lime { background-color: #7cb342; }

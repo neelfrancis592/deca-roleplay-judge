@@ -1,0 +1,68 @@
+{% extends "layout.html" %}
+{% block title %}{{ scenario.title }}{% endblock %}
+
+{% block main %}
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="card shadow-sm mb-3">
+                <div class="card-body">
+                    <h1 class="h4">{{ scenario.title }}</h1>
+                    <p><strong>Your Role:</strong> {{ scenario.role }}<br>
+                       <strong>Judge:</strong> {{ scenario.judge_role }}</p>
+                    <p>{{ scenario.prompt }}</p>
+                    <div class="d-flex justify-content-between align-items-center mt-3 mb-2">
+                        <h2 class="h6 mb-0">Performance Indicators</h2>
+                        <button type="button" id="toggle-pis-btn" class="btn btn-sm btn-outline-secondary" onclick="togglePIs()">
+                            Reveal PIs
+                        </button>
+                    </div>
+                    <ul id="pis-list" class="d-none mb-0">
+                        {% for item in indicators %}
+                            <li>{{ item }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <div id="timer-display" class="display-6 fw-bold mb-2">10:00</div>
+                    <p id="status-text" class="text-muted mb-3">Ready to record</p>
+                    <button id="start-btn" class="btn btn-success me-2">Start Recording</button>
+                    <button id="stop-btn" class="btn btn-danger" disabled>Stop &amp; Preview</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="card shadow-sm mb-3">
+                <div class="card-body">
+                    <video id="preview" class="w-100 rounded bg-dark" autoplay muted playsinline></video>
+                    <video id="playback" class="w-100 rounded mt-2 d-none" controls></video>
+                </div>
+            </div>
+
+            <form id="judge-form" action="/submit/{{ scenario.id }}" method="post" enctype="multipart/form-data">
+                <input type="hidden" name="duration_seconds" id="duration-seconds" value="0">
+                <input type="file" name="video" id="video-input" class="d-none">
+                <div class="mb-3">
+                    <label for="transcript" class="form-label fw-bold">Live Transcript (editable before judging)</label>
+                    <textarea name="transcript" id="transcript" rows="4" class="form-control" placeholder="Your spoken words appear here (Chrome/Edge Speech Recognition), or type/paste notes before submitting..."></textarea>
+                </div>
+                <button id="submit-btn" type="submit" class="btn btn-primary w-100">Judge My Roleplay</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/recorder.js"></script>
+    <script>
+        function togglePIs() {
+            const list = document.getElementById("pis-list");
+            const btn = document.getElementById("toggle-pis-btn");
+            const isHidden = list.classList.contains("d-none");
+
+            list.classList.toggle("d-none", !isHidden);
+            btn.textContent = isHidden ? "Hide PIs" : "Reveal PIs";
+        }
+    </script>
+{% endblock %}

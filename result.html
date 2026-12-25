@@ -1,0 +1,52 @@
+{% extends "layout.html" %}
+{% block title %}Feedback | {{ attempt.scenario_title }}{% endblock %}
+
+{% block main %}
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h1 class="h3 mb-3">{{ attempt.scenario_title }} — Judge Report</h1>
+            <div class="row text-center mb-4">
+                <div class="col-md-3">
+                    <div class="stat-box p-3 rounded">
+                        <div class="h2 fw-bold text-primary">{{ attempt.total_score }}/100</div>
+                        <div class="small text-muted">Total Score</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-box p-3 rounded">
+                        <div class="h2 fw-bold">{{ attempt.indicator_score }}/60</div>
+                        <div class="small text-muted">Indicator Coverage</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-box p-3 rounded">
+                        <div class="h2 fw-bold">{{ attempt.wpm }}</div>
+                        <div class="small text-muted">Words / Min</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-box p-3 rounded">
+                        <div class="h2 fw-bold">{{ attempt.filler_count }}</div>
+                        <div class="small text-muted">Filler Words</div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="h5">Judge Feedback</h2>
+            <p class="lead">{{ attempt.feedback }}</p>
+
+            <h2 class="h5 mt-4">Performance Indicators</h2>
+            <ul>
+                {% for item in indicators %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+
+            <h2 class="h5 mt-4">Your Transcript</h2>
+            <p class="border rounded p-3 bg-light">{{ attempt.transcript }}</p>
+
+            <a href="/practice/{{ attempt.scenario_id }}" class="btn btn-outline-primary me-2">Try Again</a>
+            <a href="/" class="btn btn-primary">Back to Scenarios</a>
+        </div>
+    </div>
+{% endblock %}

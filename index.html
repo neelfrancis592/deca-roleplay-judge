@@ -1,0 +1,158 @@
+{% extends "layout.html" %}
+{% block title %}DECA Roleplay Judge{% endblock %}
+{% block main_class %}pb-5{% endblock %}
+
+{% block main %}
+    <!-- Bold Blue Hero Banner -->
+    <section class="deca-hero py-5">
+        <div class="container py-4">
+            <div class="row justify-content-center text-center">
+                <div class="col-lg-9">
+                    <h1 class="deca-hero-title display-3 mb-3">
+                        Prepare Emerging Competitors for Roleplay Success.
+                    </h1>
+                    <p class="lead mb-4 opacity-90 mx-auto" style="max-width: 680px;">
+                        Generate realistic DECA scenarios, practice under timed conditions, record video pitches with live transcription, and review instant scoring on Performance Indicators, WPM, and filler words.
+                    </p>
+                    <a href="#generator-panel" class="btn btn-light btn-lg fw-bold px-4 me-2">
+                        Generate Scenario
+                    </a>
+                    <a href="#saved-scenarios" class="btn btn-outline-light btn-lg fw-semibold px-4">
+                        Browse Scenarios
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Color-Coded Cluster Quick-Selector Strip -->
+    <div class="deca-cluster-bar shadow-sm mb-5" role="group" aria-label="DECA Event Clusters">
+        <button type="button" class="deca-cluster-btn cluster-gold" data-cluster="Entrepreneurship" onclick="selectCluster('Entrepreneurship', this)">
+            Entrepreneurship
+        </button>
+        <button type="button" class="deca-cluster-btn cluster-gray" data-cluster="Finance" onclick="selectCluster('Finance', this)">
+            Finance
+        </button>
+        <button type="button" class="deca-cluster-btn cluster-green" data-cluster="Hospitality & Tourism" onclick="selectCluster('Hospitality & Tourism', this)">
+            Hospitality &amp; Tourism
+        </button>
+        <button type="button" class="deca-cluster-btn cluster-blue" data-cluster="Marketing" onclick="selectCluster('Marketing', this)">
+            Marketing
+        </button>
+        <button type="button" class="deca-cluster-btn cluster-red" data-cluster="Marketing" onclick="selectCluster('Marketing', this)">
+            Marketing &amp; Sales
+        </button>
+        <button type="button" class="deca-cluster-btn cluster-lime" data-cluster="Finance" onclick="selectCluster('Finance', this)">
+            Financial Literacy
+        </button>
+    </div>
+
+    <div class="container" style="max-width: 1000px;">
+        <!-- Centered Generator Card -->
+        <div id="generator-panel" class="card shadow-sm border mb-5">
+            <div class="card-body p-4 p-md-5 text-center">
+                <span class="badge rounded-pill text-bg-primary mb-2 px-3 py-2">SCENARIO GENERATOR</span>
+                <h2 class="h2 fw-bold mb-2">Start a New Roleplay</h2>
+                <p class="text-muted mb-4">Click a color block above or choose a cluster below to generate a fresh scenario.</p>
+                <form action="/generate" method="post" class="row g-3 justify-content-center align-items-center">
+                    <div class="col-md-7">
+                        <select id="event-type-select" name="event_type" class="form-select form-select-lg">
+                            <option value="Marketing" selected>Marketing</option>
+                            <option value="Finance">Finance</option>
+                            <option value="Hospitality & Tourism">Hospitality &amp; Tourism</option>
+                            <option value="Entrepreneurship">Entrepreneurship</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4 d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg fw-bold">
+                            Generate &amp; Start
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Practice Scenarios -->
+        <div id="saved-scenarios" class="mb-5">
+            <div class="text-center mb-4">
+                <h2 class="h2 fw-bold">Practice Scenarios</h2>
+                <p class="text-muted">Jump straight into a saved scenario and record your pitch.</p>
+            </div>
+            <div class="row g-4 justify-content-center">
+                {% for scenario in scenarios %}
+                    <div class="col-md-6">
+                        <div class="card h-100 shadow-sm border">
+                            <div class="card-body p-4 d-flex flex-column">
+                                <div class="mb-2">
+                                    <span class="badge bg-primary-subtle text-primary fs-6">{{ scenario.event_type }}</span>
+                                </div>
+                                <h3 class="h4 fw-bold mb-2">{{ scenario.title }}</h3>
+                                <p class="text-muted flex-grow-1 mb-4">{{ scenario.prompt }}</p>
+                                <a href="/practice/{{ scenario.id }}" class="btn btn-primary btn-lg w-100 mt-auto">
+                                    Practice Scenario
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Recent Attempts -->
+        {% if attempts %}
+            <div class="mb-4">
+                <div class="text-center mb-4">
+                    <h2 class="h2 fw-bold">Recent Attempts</h2>
+                    <p class="text-muted">Review your latest scores, speaking pace, and judge reports.</p>
+                </div>
+                <div class="card shadow-sm border">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="ps-4">Scenario</th>
+                                    <th class="text-center">Score</th>
+                                    <th class="text-center">WPM</th>
+                                    <th class="text-center">Fillers</th>
+                                    <th class="text-end pe-4">Report</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for attempt in attempts %}
+                                    <tr>
+                                        <td class="ps-4 fw-semibold">{{ attempt.scenario_title }}</td>
+                                        <td class="text-center">
+                                            <span class="badge bg-primary fs-6">{{ attempt.total_score }}/100</span>
+                                        </td>
+                                        <td class="text-center">{{ attempt.wpm }}</td>
+                                        <td class="text-center">{{ attempt.filler_count }}</td>
+                                        <td class="text-end pe-4">
+                                            <a href="/result/{{ attempt.id }}" class="btn btn-sm btn-outline-primary">
+                                                View Report
+                                            </a>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+
+    <script>
+        function selectCluster(clusterValue, clickedBtn) {
+            const select = document.getElementById("event-type-select");
+            if (select) {
+                select.value = clusterValue;
+            }
+            document.querySelectorAll(".deca-cluster-btn").forEach((btn) => {
+                btn.classList.remove("active");
+            });
+            if (clickedBtn) {
+                clickedBtn.classList.add("active");
+            }
+        }
+    </script>
+{% endblock %}
